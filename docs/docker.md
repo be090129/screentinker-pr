@@ -70,10 +70,10 @@ set:
 | `ST_HIDE_KIOSK` | `true`: hide the Kiosk page and the kiosk management API. `/api/kiosk/<id>/render` keeps working, so screens showing a kiosk page are not affected. |
 | `ST_HIDE_QR_CODES` | `true`: hide the QR codes page and its menu entry. Printed tracked QR codes keep redirecting. |
 | `ST_HIDE_PAIRING_QR` | `true`: hide the QR code shown next to a screen's 6-digit pairing code (and answer 404 on `/api/pair-qr.png`), so unpaired screens show the 6-digit code alone. |
-
-The `ST_HIDE_*` switches act on the node that receives a request. With [scale-out](scale-out.md) (a primary and replicas), set the same switches on every node.
 | `OUTBOUND_ALLOW_HOSTS` | LAN addresses the server may fetch (calendars, data sources, webhooks). Private ranges are refused by default; see [outbound-requests.md](outbound-requests.md). |
 | `JWT_SECRET` | Leave unset. One is generated on first boot and kept in the volume; changing it later signs everyone out and makes saved secrets unreadable. |
+
+The `ST_HIDE_*` switches act on the node that receives a request. With [scale-out](scale-out.md) (a primary and replicas), set the same switches on every node.
 
 Restart after a change: `docker compose up -d` (Compose recreates the container when its
 configuration changed).

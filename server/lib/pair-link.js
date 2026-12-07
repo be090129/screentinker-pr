@@ -20,13 +20,9 @@ const identify = require('./identify');
 const { envFlag } = require('./hidden-pages');
 
 const CODE_RE = /^[0-9]{6}$/;
-const CONFIG_PATH = require.resolve('../config');
 
 /** True when the operator turned off the pairing-screen QR code (ST_HIDE_PAIRING_QR=true). */
-function isHidden(env = process.env) {
-  if (env !== process.env) return envFlag(env && env.ST_HIDE_PAIRING_QR);
-  const loaded = require.cache[CONFIG_PATH];
-  if (loaded && loaded.exports && loaded.exports.hidePairingQr) return true;
+function isHidden() {
   return envFlag(process.env.ST_HIDE_PAIRING_QR);
 }
 
